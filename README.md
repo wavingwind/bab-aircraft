@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 제목 없음
 
-## Getting Started
+개발 시스템 명칭
+밥항공기
 
-First, run the development server:
+주요기능
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. 파티모집
+2. 채팅방 생성
+3. 되는시간/안되는시간
+4. 필터
+5. 리뷰
+6. 계정
+0-1.	누구나 회원가입해서 사용할 수 있는 로그인 계정
+0-2.	사이트 링크를 클릭하면 바로 사용할 수 있는 “게스트 모드”.
+7. “파티원 모집” 페이지
+1-1.	로그인한 유저는 “파티원 모집” 페이지에서 “가고싶은 가게”, “레이드 일정”, “먹고싶은 메뉴” 카테고리 중 하나를 골라 글을 작성할 수 있음.
+1-2.	“먹고싶은 메뉴”는 무얼 먹을지만 정한 유저가 사용.
+1-3.	“가고싶은 가게”는 어떤 가게에 갈지는 정했지만 날짜와 시간은 정하지 못한 유저가 사용.
+1-4.	“레이드 일정”은 어떤 가게를 정할지도 정하고, 날짜와 시간도 정한 유저가 사용.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1-5.	“게스트 모드”에서는 “파티원 모집” 페이지에 글을 작성할 수 없지만, 다른 유저의 “파티원 모집” 글에 자신의 이름을 적고 참가신청할 수 있음.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1-6.	“파티원 모집”에서 “가고싶은 가게”, “레이드 일정” 카테고리의 글 형식은 '대표메뉴', '가고싶은이유', '가게위치' 등을 적을 수 있는 “텍스트 항목”, 음식의 사진을 올릴 수 있는 “이미지 항목”, '네이버지도 링크'를 넣는 항목이 있음.
+1-7.	파티정보에 네이버지도 링크만 넣기보다, 네이버/카카오 지도 API를 연동해 사이트에서 가게 위치를 띄워주는 기능도 고려.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1-8.	“레이드 일정” 카테고리의 글을 작성할 때 파티장은 카카오톡 오픈채팅방을 만들고, 오픈채팅방 링크를 입력해야함.
 
-## Learn More
+1-9.	“레이드 일정” 카테고리의 글을 작성할 때 링크를 입력하는 항목을 따로 만들기. 링크는 복사할 수도 있고, 클릭하면 바로 연결되게.
+1-10.	“레이드 일정” 카테고리 글에 참가신청이 완료되면 유저에게 오픈채팅방 링크를 알려줌.
+1-11.	“레이드 일정” 글마다 바로 연결되는 링크를 만들 수 있도록 하기. 다른 커뮤니티에서 링크를 클릭하면 바로 “게스트 모드” 상태로 “레이드 일정”에 파티 참가신청을 하는 창으로 넘어가도록.
 
-To learn more about Next.js, take a look at the following resources:
+1-12.	“가고싶은 가게” 카테고리의 글을 작성할 때 파티장은 자신의 “되는시간/안되는시간”을 공개할 지 선택할 수 있음. 공개하기를 선택하면 파티모집 글 아래에 파티장의 “되는시간/안되는시간”을 시간표처럼 보여줌.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2.	채팅방 생성
+2-1.	파티장이 매번 카카오톡 오픈채팅방을 만들어서 링크를 붙여넣기 하기 번거로울 거 같은데, 오픈채팅방 링크를 자동생성되게 할 수는 없을지?
+2-2.	“레이드 일정” 카테고리의 글을 작성하면 카카오톡 오픈채팅방 링크가 자동으로 생성됨.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. 파티원 조회
+3-1.	가게나 일정을 신청한 사람들의 명단을 볼 수 있음. 같이가기 싫은 사람이 있으면 언제든지 신청했던 걸 취소할 수 있도록.
+3-2.	로그인을 한 유저는 파티신청 전에 신청한 사람들의 명단을 볼 수 있지만,
+3-3.	로그인하지 않은 게스트 모드에서는 명단을 조회할 수 없음.
+2. "파티구직 페이지"
+4-1.	로그인 한 유저는 본인이 맛집탐방 하고 싶은 날짜와 시간을 올리고 이 때에 맞춰 일정을 짜달라고 파티구직 글을 올려 요청할 수도 있음.
+4-2.	파티구직한 날짜와 시간 조건에 맞는 파티가 올라오면 웹사이트에서 유저에게 파티추천 알림이 옴. 파티추천 알림은 유저가 on/off 할 수 있음.
 
-## Deploy on Vercel
+5.	되는시간/안되는시간
+5-1.	유저의 되는시간 혹은 안되는시간을 시간표처럼 보여줘서 일정을 조율할 때 활용.
+5-2.	되는시간과 안되는시간은 유저의 개인정보에서 언제든지 수정할 수 있음. 안되는 요일과 시간, 안되는 날짜를 입력할 수 있음.
+5-3.	유저가 “파티원 모집”의 “가고싶은 가게” 카테고리 글에 참가신청을 할 때 ‘되는시간/안되는시간’을 갱신할지 시스템이 물어봄. 유저가 수락할 경우 자신의 ‘되는시간/안되는시간’을 갱신할 수 있음.
+5-4.	“가고싶은 가게” 글에 참가신청한 유저가 일정 수 이상이 되면 유저들의 되는시간을 보여주는 페이지와 안되는 시간을 보여주는 페이지가 생김.
+5-5.	다른 유저에게 되는시간/안되는시간을 공개할지 비공개할지 선택할 수 있음.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+6.	나중에 추가할 기능
+8-1.	프로필 이미지
+8-2.	나의 ‘되는시간’에 예정된 “레이드 일정”만 보이게 하는 필터기능.
+8-3.	나의 ‘안되는시간’을 제외한 시간, 날짜의 “레이드 일정”만 보이게 하는 필터기능.
+8-4.	유저가 올린 가고싶은 가게, 먹고싶은 메뉴에 다른 로그인한 유저들이 '저도요'와 댓글을 달 수 있음. ‘저도요’는 ‘좋아요’와 비슷한 기능인데 로그인 한 유저들은 ‘저도요’를 한 유저들이 누구인지 볼 수 있음.
+8-5.	내가 참여했던 “레이드 일정”들을 보여주는 히스토리 기능
+8-6.	히스토리와 연계해서 내가 방문한 가게의 리뷰를 작성할 수 있게.
+8-7.	지도에 밥항공기에서 방문했던 가게들을 마커로 표시하고, 마커를 클릭하면 유저들이 작성한 리뷰를 볼 수 있음.
